@@ -1,0 +1,38 @@
+
+import React, { useState } from 'react';
+import Layout from './components/Layout';
+import Dashboard from './components/Dashboard';
+import LearningMode from './components/LearningMode';
+import Flashcards from './components/Flashcards';
+import QuizMode from './components/QuizMode';
+import Dictionary from './components/Dictionary';
+import { AppMode } from './types';
+
+const App: React.FC = () => {
+  const [activeMode, setActiveMode] = useState<AppMode>('dashboard');
+
+  const renderContent = () => {
+    switch (activeMode) {
+      case 'dashboard':
+        return <Dashboard onModeChange={setActiveMode} />;
+      case 'learning':
+        return <LearningMode />;
+      case 'flashcards':
+        return <Flashcards />;
+      case 'quiz':
+        return <QuizMode />;
+      case 'dictionary':
+        return <Dictionary />;
+      default:
+        return <Dashboard onModeChange={setActiveMode} />;
+    }
+  };
+
+  return (
+    <Layout activeMode={activeMode} onModeChange={setActiveMode}>
+      {renderContent()}
+    </Layout>
+  );
+};
+
+export default App;
